@@ -33,7 +33,7 @@ Wygenerowane grafiki dostarczono osobno w archiwum `architekturawnetrza_grafiki_
 
 - Oryginalny plik logo zamiast podpisu A&W.
 - Zdjęcie Moniki Kowalewskiej.
-- Fotografie 10 realizacji i rzeczywiste tytuły projektów.
+- ~~Fotografie realizacji~~ — dodane (19 projektów, `realizacje.html` + karuzela).
 - Potwierdzone linki do Instagrama i Facebooka.
 - Docelowa obsługa wysyłania formularza: obecnie jest `mailto:` otwierające program pocztowy.
 - Przed produkcją sprawdzić dane kontaktowe, treści i opinie oraz usunąć `noindex,nofollow`.

@@ -85,7 +85,7 @@
   .quote h2{font-size:clamp(39px,4.5vw,68px);line-height:1.2;margin:24px 0 27px;max-width:950px}
   .quote-rule{width:65px;height:1px;background:var(--accent);margin-top:35px}
 
-  /* REALIZACJE — zawsze jednolita powierzchnia, bez fotografii. */
+  /* REALIZACJE — karuzela zdjęć prowadząca do podstrony realizacje.html. */
   .projects{background:var(--charcoal);color:#fff;padding:113px 0 125px;overflow:hidden}
   .projects-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:49px}
   .projects h2{font-size:clamp(49px,5.7vw,85px);font-weight:500;line-height:1.13;margin:0}
@@ -93,8 +93,12 @@
   .marquee{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
   .marquee.dragging{cursor:grabbing}
   .marquee-track{display:flex;gap:15px;width:max-content;will-change:transform}
-  .project-card{position:relative;flex:0 0 auto;width:clamp(270px,25.5vw,430px);height:clamp(370px,31vw,515px);background:#fff;color:var(--ink)}
+  .project-card{position:relative;display:block;flex:0 0 auto;width:clamp(270px,25.5vw,430px);height:clamp(370px,31vw,515px);background:#2a2a2a;color:#fff;overflow:hidden;isolation:isolate;-webkit-user-drag:none}
+  .project-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  .project-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(17,17,17,.78),rgba(17,17,17,.18) 42%,transparent 62%)}
   .project-meta{position:absolute;inset:auto 20px 20px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+  .projects-more{display:flex;justify-content:flex-end;margin-top:38px}
+  .projects-more .intro-link{color:#fff}
   .project-meta h3{font-size:12px;font-weight:700;letter-spacing:0;margin:0 0 5px}
   .project-meta p{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0}
   .project-type{font-size:14px;font-weight:700;white-space:nowrap}
@@ -215,7 +219,7 @@
   }
   .project-card,.review{transition:background-color .25s}
   @media(hover:hover){
-    .marquee:not(.dragging) .project-card:hover{background:var(--ivory);box-shadow:inset 0 -3px var(--accent)}
+    .marquee:not(.dragging) .project-card:hover img{transform:scale(1.045)}
     .review:hover{background:var(--white);box-shadow:0 12px 28px rgba(25,25,25,.09)}
   }
   @media(prefers-reduced-motion:reduce){
@@ -264,22 +268,23 @@
   <section class="projects" id="realizacje" aria-labelledby="projectsTitle">
     <div class="container projects-head reveal">
       <h2 id="projectsTitle">Wybrane realizacje.</h2>
-      <p>Projekty wnętrz prywatnych i komercyjnych.<br>Najedź, aby zatrzymać galerię.</p>
+      <p>Domy, mieszkania, kuchnie i łazienki z Podlasia.<br>Najedź, aby zatrzymać galerię.</p>
     </div>
     <div class="marquee" id="projectViewport" tabindex="0" role="region" aria-label="Zapętlona galeria realizacji; można przeciągać lub przewijać strzałkami">
       <div class="marquee-track" id="projectTrack">
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 01</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Dom</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 02</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Apartament</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 03</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Dom</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 04</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Komercyjne</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 05</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Apartament</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 06</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Dom</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 07</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Komercyjne</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 08</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Dom</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 09</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Apartament</span></div></article>
-        <article class="project-card"><div class="project-meta"><div><h3>Projekt 10</h3><p>Realizacja do uzupełnienia</p></div><span class="project-type">Komercyjne</span></div></article>
+        <a class="project-card" href="realizacje.html#dom-kolno"><img src="assets/realizacje/dom-kolno/01-m.webp" srcset="assets/realizacje/dom-kolno/01-m.webp 720w, assets/realizacje/dom-kolno/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Dom w Kolnie" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom w Kolnie</h3><p>Kolno</p></div><span class="project-type">Dom</span></div></a>
+        <a class="project-card" href="realizacje.html#dom-lomza"><img src="assets/realizacje/dom-lomza/01-m.webp" srcset="assets/realizacje/dom-lomza/01-m.webp 720w, assets/realizacje/dom-lomza/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Dom w Łomży" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom w Łomży</h3><p>Łomża</p></div><span class="project-type">Dom</span></div></a>
+        <a class="project-card" href="realizacje.html#mieszkanie-bialystok"><img src="assets/realizacje/mieszkanie-bialystok/01-m.webp" srcset="assets/realizacje/mieszkanie-bialystok/01-m.webp 720w, assets/realizacje/mieszkanie-bialystok/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Mieszkanie w Białymstoku" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Mieszkanie w Białymstoku</h3><p>Białystok</p></div><span class="project-type">Mieszkanie</span></div></a>
+        <a class="project-card" href="realizacje.html#dom-krupniki"><img src="assets/realizacje/dom-krupniki/01-m.webp" srcset="assets/realizacje/dom-krupniki/01-m.webp 720w, assets/realizacje/dom-krupniki/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Dom w Krupnikach" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom w Krupnikach</h3><p>Krupniki</p></div><span class="project-type">Dom</span></div></a>
+        <a class="project-card" href="realizacje.html#kuchnia-cieciory"><img src="assets/realizacje/kuchnia-cieciory/01-m.webp" srcset="assets/realizacje/kuchnia-cieciory/01-m.webp 720w, assets/realizacje/kuchnia-cieciory/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Kuchnia w Cieciorach" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Kuchnia w Cieciorach</h3><p>Cieciory</p></div><span class="project-type">Kuchnia</span></div></a>
+        <a class="project-card" href="realizacje.html#mieszkanie-na-sprzedaz"><img src="assets/realizacje/mieszkanie-na-sprzedaz/01-m.webp" srcset="assets/realizacje/mieszkanie-na-sprzedaz/01-m.webp 720w, assets/realizacje/mieszkanie-na-sprzedaz/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Remont mieszkania na sprzedaż" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Remont mieszkania na sprzedaż</h3><p>Białystok</p></div><span class="project-type">Mieszkanie</span></div></a>
+        <a class="project-card" href="realizacje.html#metamorfoza-sokolka"><img src="assets/realizacje/metamorfoza-sokolka/01-m.webp" srcset="assets/realizacje/metamorfoza-sokolka/01-m.webp 720w, assets/realizacje/metamorfoza-sokolka/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Metamorfoza mieszkania w Sokółce" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Metamorfoza mieszkania w Sokółce</h3><p>Sokółka</p></div><span class="project-type">Mieszkanie</span></div></a>
+        <a class="project-card" href="realizacje.html#mieszkanie-monki"><img src="assets/realizacje/mieszkanie-monki/01-m.webp" srcset="assets/realizacje/mieszkanie-monki/01-m.webp 720w, assets/realizacje/mieszkanie-monki/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Mieszkanie w Mońkach" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Mieszkanie w Mońkach</h3><p>Mońki</p></div><span class="project-type">Mieszkanie</span></div></a>
+        <a class="project-card" href="realizacje.html#mieszkanie-80m2"><img src="assets/realizacje/mieszkanie-80m2/01-m.webp" srcset="assets/realizacje/mieszkanie-80m2/01-m.webp 720w, assets/realizacje/mieszkanie-80m2/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Mieszkanie 80 m² w Białymstoku" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Mieszkanie 80 m² w Białymstoku</h3><p>Białystok</p></div><span class="project-type">Mieszkanie</span></div></a>
+        <a class="project-card" href="realizacje.html#sypialnia-dom"><img src="assets/realizacje/sypialnia-dom/01-m.webp" srcset="assets/realizacje/sypialnia-dom/01-m.webp 720w, assets/realizacje/sypialnia-dom/01.webp 1620w" sizes="(max-width:530px) 520px, 780px" alt="Sypialnia w domu jednorodzinnym" width="720" height="480" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Sypialnia w domu jednorodzinnym</h3><p>Dom jednorodzinny</p></div><span class="project-type">Sypialnia</span></div></a>
       </div>
     </div>
+    <div class="container projects-more"><a class="intro-link" href="realizacje.html">Wszystkie realizacje <span aria-hidden="true">↗</span></a></div>
   </section>
 
   <section class="offer" id="oferta" aria-labelledby="offerTitle">
@@ -370,7 +375,9 @@
   const viewport=document.getElementById('projectViewport'),track=document.getElementById('projectTrack');
   const originals=Array.from(track.children);
   originals.forEach(el=>{const clone=el.cloneNode(true);clone.setAttribute('aria-hidden','true');track.appendChild(clone);});
-  let x=0,previous=0,paused=false,dragging=false,startX=0;
+  let x=0,previous=0,paused=false,dragging=false,startX=0,moved=0;
+  // Przeciągnięcie karuzeli nie może otwierać realizacji.
+  track.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function cycle(){const b=track.children[originals.length];return b?b.offsetLeft-track.children[0].offsetLeft:track.scrollWidth/2;}
   function normalize(){const width=cycle();if(width>0)x=((x%width)+width)%width;}
@@ -378,8 +385,8 @@
   function tick(time){if(!previous)previous=time;const delta=Math.min(time-previous,50);previous=time;if(!paused&&!dragging&&!reduced){x+=(delta/16.7)*.65;normalize();draw();}requestAnimationFrame(tick);}
   requestAnimationFrame(tick);
   viewport.addEventListener('mouseenter',()=>{paused=true;});viewport.addEventListener('mouseleave',()=>{if(!dragging)paused=false;});
-  viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;paused=true;startX=e.clientX;viewport.classList.add('dragging');try{viewport.setPointerCapture(e.pointerId);}catch(error){} });
-  viewport.addEventListener('pointermove',e=>{if(!dragging)return;x-=e.clientX-startX;startX=e.clientX;normalize();draw();});
+  viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;paused=true;moved=0;startX=e.clientX;});
+  viewport.addEventListener('pointermove',e=>{if(!dragging)return;moved+=Math.abs(e.clientX-startX);if(moved>6&&!viewport.classList.contains('dragging')){viewport.classList.add('dragging');try{viewport.setPointerCapture(e.pointerId);}catch(error){}}x-=e.clientX-startX;startX=e.clientX;normalize();draw();});
   function endDrag(e){if(!dragging)return;dragging=false;paused=viewport.matches(':hover');viewport.classList.remove('dragging');try{viewport.releasePointerCapture(e.pointerId);}catch(error){} }
   viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();x+=(e.key==='ArrowRight'?320:-320);normalize();draw();}});
