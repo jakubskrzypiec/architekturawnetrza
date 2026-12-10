@@ -9,7 +9,8 @@ Wstępny one-page dla pracowni Moniki Kowalewskiej. Projekt w `index.html`, bez 
 - Duży hero **bez nagłówka i opisów**, z ruchomym światłem/cieniami oraz dwoma przyciskami „Zobacz realizacje” i „Skontaktuj się”.
 - „O mnie”: jeden duży ozdobny nagłówek (Montserrat / geometryczny styl AZURITE), średniej długości tekst oraz całkowicie białe pole na zdjęcie klientki.
 - Pełnoszeroki fotograficzny przerywnik z cytatem i animacją światła.
-- Karuzela realizacji wzorowana układem na przesłanym screenie Moniki Serbisty: ciemne tło, **10 pustych białych kafli**, podpisy w dolnym obszarze, w pełni płynna pętla, pauza po najechaniu, przeciąganie, **bez strzałek**.
+- Karuzela realizacji: 10 zdjęć prawdziwych realizacji, płynna pętla, pauza po najechaniu, przeciąganie; kafle prowadzą do galerii na `realizacje.html`.
+- Menu: tylko „Realizacje” (podstrona) i „Kontakt”. Logo pracowni odtworzone jako SVG.
 - Oferta przebudowana na materiałową fotografię i prostą numerowaną listę usług — bez kafelków.
 - Sekcja procesu: wizualny przerywnik + cztery kroki.
 - Opinie: trzy karty na spokojnym, czystym tle.

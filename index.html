@@ -22,7 +22,6 @@
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:75px}
   body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
-  body.menu-open{overflow:hidden}
   a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}
   button{cursor:pointer}img{display:block;max-width:100%}
   ::selection{background:var(--taupe);color:var(--white)}
@@ -47,15 +46,17 @@
   .site-header{position:fixed;z-index:90;inset:0 0 auto;color:#fff;transition:color .35s,background-color .35s}
   .site-header.scrolled{color:var(--ink);background:rgba(246,244,240,.97);backdrop-filter:blur(15px);box-shadow:0 1px 0 rgba(34,34,34,.12)}
   .header-row{width:min(1600px,calc(100% - var(--gutter) - var(--gutter)));min-height:88px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:30px}
-  .brand{display:flex;gap:14px;align-items:center;flex-shrink:0}
-  .brand-monogram{font-size:28px;font-family:var(--head);font-weight:600;letter-spacing:-.12em;line-height:1;white-space:nowrap}
-  .brand-monogram span{font-size:16px;padding:0 4px;vertical-align:2px;letter-spacing:0}
-  .brand-lines{display:flex;flex-direction:column;gap:5px;text-transform:uppercase;font-size:9px;font-weight:700;letter-spacing:.15em}
-  .brand-lines small{font-size:7.5px;letter-spacing:.12em}
+  /* LOGO — znak pracowni (SVG) + napis w układzie poziomym. */
+  .brand{--logo-a:#7d7b78;--logo-b:#cfcac3;--logo-c:#fff;display:flex;gap:14px;align-items:center;flex-shrink:0}
+  .site-header.scrolled .brand{--logo-a:#6f7072;--logo-b:#b4b6b7;--logo-c:#fff}
+  .brand-mark{width:auto;height:44px;display:block;overflow:visible}
+  .brand-mark .m-a{fill:var(--logo-a);transition:fill .35s}.brand-mark .m-b{fill:var(--logo-b);transition:fill .35s}.brand-mark .m-c{fill:var(--logo-c)}
+  .brand-word{display:flex;flex-direction:column;font-family:var(--body);font-weight:300;font-size:19px;line-height:.98;letter-spacing:-.035em;text-transform:lowercase}
+  .brand-word span{align-self:flex-end}
+  .footer .brand-mark{height:52px}.footer .brand-word{font-size:22px}
   .nav{display:flex;gap:clamp(16px,2.15vw,40px);align-items:center}
   .nav a{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:opacity .2s}
   .nav a:hover{opacity:.65}
-  .menu-toggle{display:none;border:1px solid currentColor;color:inherit;background:transparent;width:46px;height:46px;font-size:24px;align-items:center;justify-content:center;position:relative;z-index:100}
 
 
   /* HERO — tylko obraz i dwa przyciski */
@@ -121,6 +122,15 @@
   .offer-card a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(34,34,34,.22);padding-top:15px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
   .offer-card a span{font-size:18px}
 
+  /* PRZERYWNIKI — małe ruchome cienie: kołysząca się gałązka i powolne pasy światła. */
+  .shade{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .shade::before{content:"";position:absolute;top:-14%;right:-7%;width:min(720px,58%);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20420%20420%27%3E%3Cpath%20d%3D%27M400%20-10C330%2070%20250%20150%20140%20330%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%274%27%2F%3E%3Cg%20fill%3D%27%23000%27%3E%3Cellipse%20cx%3D%27404.2%27%20cy%3D%2723.8%27%20rx%3D%2730.0%27%20ry%3D%2710.8%27%20transform%3D%27rotate(79.6%20404.2%2023.8)%27%2F%3E%3Cellipse%20cx%3D%27347.6%27%20cy%3D%273.9%27%20rx%3D%2735.2%27%20ry%3D%2712.7%27%20transform%3D%27rotate(183.8%20347.6%203.9)%27%2F%3E%3Cellipse%20cx%3D%27380.1%27%20cy%3D%2764.1%27%20rx%3D%2740.4%27%20ry%3D%2714.5%27%20transform%3D%27rotate(79.6%20380.1%2064.1)%27%2F%3E%3Cellipse%20cx%3D%27320.8%27%20cy%3D%2743.9%27%20rx%3D%2727.6%27%20ry%3D%279.9%27%20transform%3D%27rotate(183.3%20320.8%2043.9)%27%2F%3E%3Cellipse%20cx%3D%27343.1%27%20cy%3D%2796.5%27%20rx%3D%2732.8%27%20ry%3D%2711.8%27%20transform%3D%27rotate(78.7%20343.1%2096.5)%27%2F%3E%3Cellipse%20cx%3D%27280.3%27%20cy%3D%2777.5%27%20rx%3D%2738.0%27%20ry%3D%2713.7%27%20transform%3D%27rotate(181.9%20280.3%2077.5)%27%2F%3E%3Cellipse%20cx%3D%27304.2%27%20cy%3D%27132.9%27%20rx%3D%2725.2%27%20ry%3D%279.1%27%20transform%3D%27rotate(77.1%20304.2%20132.9)%27%2F%3E%3Cellipse%20cx%3D%27249.1%27%20cy%3D%27126.0%27%20rx%3D%2730.4%27%20ry%3D%2710.9%27%20transform%3D%27rotate(180.1%20249.1%20126.0)%27%2F%3E%3Cellipse%20cx%3D%27274.9%27%20cy%3D%27184.4%27%20rx%3D%2735.6%27%20ry%3D%2712.8%27%20transform%3D%27rotate(75.0%20274.9%20184.4)%27%2F%3E%3Cellipse%20cx%3D%27215.8%27%20cy%3D%27180.9%27%20rx%3D%2722.8%27%20ry%3D%278.2%27%20transform%3D%27rotate(177.9%20215.8%20180.9)%27%2F%3E%3Cellipse%20cx%3D%27230.9%27%20cy%3D%27234.1%27%20rx%3D%2728.0%27%20ry%3D%2710.1%27%20transform%3D%27rotate(72.8%20230.9%20234.1)%27%2F%3E%3Cellipse%20cx%3D%27167.1%27%20cy%3D%27235.2%27%20rx%3D%2733.2%27%20ry%3D%2712.0%27%20transform%3D%27rotate(175.8%20167.1%20235.2)%27%2F%3E%3Cellipse%20cx%3D%27183.6%27%20cy%3D%27293.1%27%20rx%3D%2720.4%27%20ry%3D%277.3%27%20transform%3D%27rotate(70.7%20183.6%20293.1)%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat 100% 0/contain;filter:blur(4.5px);opacity:.58;mix-blend-mode:multiply;transform-origin:96% 2%;animation:shade-sway 8s ease-in-out infinite alternate}
+  .shade::after{content:"";position:absolute;inset:-25%;background:linear-gradient(104deg,transparent 28%,rgba(255,246,230,.14) 34%,transparent 41%,transparent 50%,rgba(255,246,230,.1) 55%,transparent 61%);mix-blend-mode:screen;animation:shade-drift 17s ease-in-out infinite alternate}
+  .shade.left::before{right:auto;left:-7%;transform-origin:4% 2%;scale:-1 1}
+  @keyframes shade-sway{0%{rotate:-3.4deg;translate:0 0}45%{rotate:1deg;translate:-9px 6px}100%{rotate:3.6deg;translate:6px -4px}}
+  @keyframes shade-drift{from{translate:-4% 0}to{translate:4% 0}}
+  @media(prefers-reduced-motion:reduce){.shade::before,.shade::after{animation:none}}
+
   /* PROCES */
   .process{display:grid;grid-template-columns:1fr 1fr;background:var(--charcoal);min-height:760px}
   .process-visual{position:relative;overflow:hidden;isolation:isolate;background:var(--charcoal) url('./process.webp') center / cover no-repeat}
@@ -183,16 +193,14 @@
   .footer-end{display:flex;justify-content:space-between;gap:20px;padding-top:25px;font-size:10px;letter-spacing:.08em}
 
   @media(max-width:1050px){
-    .nav{gap:15px}.nav a{font-size:9px}
+    .nav{gap:24px}
     .about-grid{gap:50px}.about-text,.portrait-placeholder{min-height:500px;height:500px}
     .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-card{min-height:400px}
     .process-content{padding:75px 45px}
   }
   @media(max-width:800px){
-    .header-row{min-height:76px}.menu-toggle{display:flex}
-    .nav{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding:90px var(--gutter);background:var(--charcoal);color:#fff;transform:translateX(102%);transition:transform .35s ease;z-index:95}
-    .nav.open{transform:none}.nav a{font-size:19px}
-    .site-header:has(.nav.open) .menu-toggle{color:#fff}
+    .header-row{min-height:76px}
+    .brand-mark{height:38px}.brand-word{font-size:16px}
     .hero{min-height:680px;height:93svh}.hero-buttons{padding-bottom:80px}
     .about{padding:88px 0}.about-grid{grid-template-columns:1fr;gap:45px}
     .about-text{min-height:0;height:auto;gap:50px}.portrait-placeholder{width:min(570px,100%);height:460px;min-height:0}
@@ -205,7 +213,7 @@
     .social{min-height:570px;background-position:center, 30% center}.social-copy{width:min(560px,82%);margin-left:var(--gutter)}
   }
   @media(max-width:530px){
-    .brand-monogram{font-size:25px}.brand-lines{font-size:8px}.brand-lines small{font-size:7px}
+    
     .hero{min-height:620px;max-height:none}.hero-buttons{gap:9px;padding-bottom:70px}.hero-btn{min-width:0;gap:16px;padding:16px 14px;font-size:9px}
     .about h2{font-size:52px}.about p{font-size:13px}.portrait-placeholder{height:355px}
     .quote h2{font-size:36px}.quote{min-height:400px}
@@ -224,24 +232,20 @@
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal.show{animation:none}.hero-btn,.offer-card,.offer-card::before,.project-card,.review,.nav{transition:none}
+    .reveal.show{animation:none}.hero-btn,.offer-card,.offer-card::before,.project-card,.review{transition:none}
     .hero-btn:hover,.offer-card:hover{transform:none}
   }
+  @media(max-width:530px){.brand{gap:10px}.brand-mark{height:32px}.brand-word{font-size:14px}.nav{gap:16px}.nav a{font-size:9px;letter-spacing:.1em}}
   </style>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="site-header" id="siteHeader">
   <div class="header-row">
-    <a href="#start" class="brand" aria-label="Architektura i Wnętrza — początek strony">
-      <span class="brand-monogram">A<span>&amp;</span>W</span>
-      <span class="brand-lines">Architektura &amp; Wnętrza<small>Monika Kowalewska</small></span>
+    <a href="#start" class="brand" aria-label="Architektura &amp; Wnętrza — Monika Kowalewska, początek strony">
+      <svg class="brand-mark" viewBox="0 0 232 154" aria-hidden="true" focusable="false"><rect class="m-a" x="0" y="0" width="4.5" height="74"/><rect class="m-b" x="0" y="74" width="4.5" height="80"/><polygon class="m-a" points="76,0 232,0 232,2 139,74 6,74 6,72"/><polygon class="m-b" points="6,74 139,74 232,154 82,154 6,76"/><polygon class="m-c" points="81,51 111,51 85.5,73.5 111,96 82,96 59,73.5"/></svg><span class="brand-word">architektura<span>&amp; wnętrza</span></span>
     </a>
-    <nav class="nav" id="siteNav" aria-label="Nawigacja główna">
-      <a href="#o-mnie">O mnie</a><a href="#realizacje">Realizacje</a><a href="#oferta">Oferta</a>
-      <a href="#proces">Proces</a><a href="#opinie">Opinie</a><a href="#kontakt">Kontakt</a>
-    </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Otwórz menu">☰</button>
+    <nav class="nav" id="siteNav" aria-label="Nawigacja główna"><a href="realizacje.html">Realizacje</a><a href="#kontakt">Kontakt</a></nav>
   </div>
 </header>
 <main id="main">
@@ -300,7 +304,7 @@
   </section>
 
   <section class="process" id="proces" aria-labelledby="processTitle">
-    <div class="process-visual" role="img" aria-label="Kącik do pracy z czarną zabudową i jasnym biurkiem"></div>
+    <div class="process-visual" role="img" aria-label="Kącik do pracy z czarną zabudową i jasnym biurkiem"><div class="shade left" aria-hidden="true"></div></div>
     <div class="process-content reveal"><span class="eyebrow">04 / Proces projektowy</span><h2 id="processTitle">Jak wygląda<br>nasza współpraca?</h2>
       <ol class="process-list">
         <li><span class="step">01</span><div><h3>Poznanie potrzeb</h3><p>Rozmowa, analiza oczekiwań, stylu życia i budżetu.</p></div></li>
@@ -323,6 +327,7 @@
   </section>
 
   <section class="quote" aria-label="Filozofia projektowania">
+    <div class="shade" aria-hidden="true"></div>
     <div class="container quote-text reveal">
       <span class="eyebrow">Dobrze zaprojektowana przestrzeń</span>
       <h2>Piękno ma sens wtedy,<br>gdy idzie w parze z funkcją.</h2>
@@ -349,25 +354,20 @@
 </main>
 
 <section class="social" id="sociale" aria-labelledby="socialTitle">
+  <div class="shade" aria-hidden="true"></div>
   <div class="social-copy reveal"><span class="eyebrow">Śledź mnie</span><h2 id="socialTitle">Bądź na bieżąco.</h2><p>Inspiracje, realizacje i kulisy powstawania nowych przestrzeni.</p>
     <div class="social-links"><div class="social-item"><span class="social-icon" aria-hidden="true">◎</span><span>Instagram</span><span class="social-arrow" aria-hidden="true">↗</span></div><div class="social-item"><span class="social-icon" aria-hidden="true">f</span><span>Facebook</span><span class="social-arrow" aria-hidden="true">↗</span></div></div>
     <span class="social-note">Linki do profili zostaną uzupełnione.</span>
   </div>
 </section>
 
-<footer class="footer"><div class="container"><div class="footer-main"><a href="#start" class="brand"><span class="brand-monogram">A<span>&amp;</span>W</span><span class="brand-lines">Architektura &amp; Wnętrza<small>Monika Kowalewska</small></span></a><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="#o-mnie">O mnie</a><a href="#realizacje">Realizacje</a><a href="#oferta">Oferta</a><a href="#proces">Proces</a><a href="#kontakt">Kontakt</a></nav></div><div class="footer-end"><span>© <span id="year">2026</span> Architektura &amp; Wnętrza Monika Kowalewska</span><span>Autorska pracownia projektowa / Białystok</span></div></div></footer>
+<footer class="footer"><div class="container"><div class="footer-main"><a href="#start" class="brand" aria-label="Architektura &amp; Wnętrza — Monika Kowalewska, początek strony"><svg class="brand-mark" viewBox="0 0 232 154" aria-hidden="true" focusable="false"><rect class="m-a" x="0" y="0" width="4.5" height="74"/><rect class="m-b" x="0" y="74" width="4.5" height="80"/><polygon class="m-a" points="76,0 232,0 232,2 139,74 6,74 6,72"/><polygon class="m-b" points="6,74 139,74 232,154 82,154 6,76"/><polygon class="m-c" points="81,51 111,51 85.5,73.5 111,96 82,96 59,73.5"/></svg><span class="brand-word">architektura<span>&amp; wnętrza</span></span></a><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="realizacje.html">Realizacje</a><a href="#kontakt">Kontakt</a></nav></div><div class="footer-end"><span>© <span id="year">2026</span> Architektura &amp; Wnętrza Monika Kowalewska</span><span>Autorska pracownia projektowa / Białystok</span></div></div></footer>
 <script>
 (function(){
   'use strict';
   const header=document.getElementById('siteHeader');
-  const menu=document.getElementById('menuToggle');
-  const nav=document.getElementById('siteNav');
   function updateHeader(){header.classList.toggle('scrolled',window.scrollY>65);}
   updateHeader();window.addEventListener('scroll',updateHeader,{passive:true});
-  function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Otwórz menu');menu.textContent='☰';document.body.classList.remove('menu-open');}
-  menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Zamknij menu':'Otwórz menu');menu.textContent=open?'×':'☰';document.body.classList.toggle('menu-open',open);});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-  window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
   document.getElementById('year').textContent=String(new Date().getFullYear());
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}});});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));}
 
