@@ -71,13 +71,13 @@
   /* O MNIE */
   .about{background:var(--ivory);padding:140px 0}
   .about-grid{display:grid;grid-template-columns:1fr .96fr;gap:clamp(50px,7vw,145px);align-items:stretch}
-  .about-text{display:flex;flex-direction:column;justify-content:space-between;min-height:580px}
+  .about-text{display:flex;flex-direction:column;justify-content:center;gap:clamp(35px,4vw,70px)}
   .about h2{font-family:Montserrat,Arial,sans-serif;font-weight:500;font-size:clamp(50px,5.4vw,80px);line-height:1;text-transform:uppercase;letter-spacing:-.07em;margin:0}
   .about-bottom{max-width:560px}
   .about p{font-size:14px;line-height:1.95;margin:0 0 21px}
   .about p:last-child{margin-bottom:0}
-  .portrait-placeholder{display:grid;place-items:center;background:#fff;border:1px solid rgba(34,34,34,.1);height:580px;min-height:400px;text-align:center}
-  .portrait-placeholder span{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.17em}
+  .portrait{display:block;width:100%;height:auto;align-self:center}
+  .about-bottom p:first-child{font-size:clamp(18px,1.6vw,24px);line-height:1.45;font-weight:500;letter-spacing:-.03em}
 
   /* PRZERYWNIK Z CYTATEM */
   .quote{min-height:490px;position:relative;isolation:isolate;display:flex;align-items:center;background:var(--charcoal) url('./quote.webp') center 52% / cover no-repeat;color:#fff;overflow:hidden}
@@ -194,7 +194,7 @@
 
   @media(max-width:1050px){
     .nav{gap:24px}
-    .about-grid{gap:50px}.about-text,.portrait-placeholder{min-height:500px;height:500px}
+    .about-grid{gap:50px}
     .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-card{min-height:400px}
     .process-content{padding:75px 45px}
   }
@@ -203,7 +203,7 @@
     .brand-mark{height:38px}.brand-word{font-size:16px}
     .hero{min-height:680px;height:93svh}.hero-buttons{padding-bottom:80px}
     .about{padding:88px 0}.about-grid{grid-template-columns:1fr;gap:45px}
-    .about-text{min-height:0;height:auto;gap:50px}.portrait-placeholder{width:min(570px,100%);height:460px;min-height:0}
+    .about-text{min-height:0;height:auto;gap:50px}.portrait{width:min(480px,100%);justify-self:center}
     .quote{min-height:390px}.quote-text{padding:75px 0}
     .projects{padding:90px 0}.projects-head{display:block}.projects-head p{margin-top:25px}.project-card{width:300px;height:400px}
     .offer{padding:95px 0}.offer-head{display:block}.offer-head p{margin-top:18px}
@@ -215,7 +215,7 @@
   @media(max-width:530px){
     
     .hero{min-height:620px;max-height:none}.hero-buttons{gap:9px;padding-bottom:70px}.hero-btn{min-width:0;gap:16px;padding:16px 14px;font-size:9px}
-    .about h2{font-size:52px}.about p{font-size:13px}.portrait-placeholder{height:355px}
+    .about h2{font-size:52px}.about p{font-size:13px}
     .quote h2{font-size:36px}.quote{min-height:400px}
     .projects h2{font-size:49px}.projects-head{margin-bottom:35px}.marquee-track{gap:12px}.project-card{width:255px;height:345px}.project-meta{inset:auto 14px 16px}.project-type{font-size:12px}
     .offer h2{font-size:62px}.offer-grid{grid-template-columns:1fr;gap:14px}.offer-card{padding:30px 26px;min-height:345px}
@@ -261,11 +261,14 @@
       <div class="about-text reveal">
         <h2 id="aboutTitle">O mnie</h2>
         <div class="about-bottom">
-          <p>Nazywam się Monika Kowalewska. W Białymstoku prowadzę autorską pracownię Architektura &amp; Wnętrza. Jestem absolwentką Wydziału Architektury i Urbanistyki Politechniki Białostockiej.</p>
-          <p>Projektowanie zaczynam od rozmowy o tym, jak mieszkasz. Gdzie najchętniej spędzasz czas? Czego brakuje Ci w obecnej kuchni? Odpowiedzi pomagają mi rozplanować pomieszczenia, dobrać oświetlenie i zaprojektować zabudowę, z której wygodnie korzysta się na co dzień.</p>
+          <p>Projektuję przestrzenie, które mają osobowość.</p>
+          <p>Jestem architektką wnętrz, absolwentką kierunku Architektura i Urbanistyka Politechniki Białostockiej. W swojej pracy łączę architektoniczną precyzję z wrażliwością na piękno, szlachetność materiałów i ponadczasową estetykę. Każdy projekt jest dla mnie indywidualną opowieścią, której początek stanowią potrzeby, osobowość i styl życia przyszłych użytkowników.</p>
+          <p>Tworzę wnętrza, w których funkcjonalność harmonijnie współistnieje z estetyką, a każdy detal jest wynikiem świadomej decyzji projektowej.</p>
+          <p>Wierzę, że prawdziwy luksus nie potrzebuje ostentacji. Kryje się w harmonii proporcji, jakości materiałów, subtelności detalu i komforcie codziennego życia. Projektuję miejsca, które nie tylko zachwycają, ale przede wszystkim pozwalają poczuć się u siebie.</p>
+          <p>Zapraszam do współpracy i wspólnego tworzenia przestrzeni, która będzie odzwierciedleniem Państwa osobowości, aspiracji i stylu życia.</p>
         </div>
       </div>
-      <div class="portrait-placeholder reveal"><span>Miejsce na portret</span></div>
+      <img class="portrait reveal" src="assets/monika-kowalewska-1280.webp" srcset="assets/monika-kowalewska-720.webp 720w, assets/monika-kowalewska-1280.webp 1280w" sizes="(max-width: 800px) min(480px, 94vw), 42vw" width="1280" height="1920" loading="lazy" decoding="async" alt="Monika Kowalewska, architektka wnętrz">
     </div>
   </section>
 
@@ -276,6 +279,9 @@
     </div>
     <div class="marquee" id="projectViewport" tabindex="0" role="region" aria-label="Zapętlona galeria realizacji; można przeciągać lub przewijać strzałkami">
       <div class="marquee-track" id="projectTrack">
+        <a class="project-card" href="realizacje.html#dom-z-kamieniem"><img src="assets/realizacje/dom-z-kamieniem/01-m.webp" srcset="assets/realizacje/dom-z-kamieniem/01-m.webp 720w, assets/realizacje/dom-z-kamieniem/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Dom z grafitową kuchnią — Podświetlany kamień i drewniane lamele" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom z grafitową kuchnią</h3><p>Podświetlany kamień i drewniane lamele</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
+        <a class="project-card" href="realizacje.html#dom-z-wyspa"><img src="assets/realizacje/dom-z-wyspa/01-m.webp" srcset="assets/realizacje/dom-z-wyspa/01-m.webp 720w, assets/realizacje/dom-z-wyspa/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Dom z wyspą kuchenną — Biała zabudowa i limonkowe krzesła" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom z wyspą kuchenną</h3><p>Biała zabudowa i limonkowe krzesła</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
+        <a class="project-card" href="realizacje.html#wnetrze-z-granatem"><img src="assets/realizacje/wnetrze-z-granatem/01-m.webp" srcset="assets/realizacje/wnetrze-z-granatem/01-m.webp 720w, assets/realizacje/wnetrze-z-granatem/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Wnętrze z granatem — Jasna kuchnia i tapicerowane krzesła" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Wnętrze z granatem</h3><p>Jasna kuchnia i tapicerowane krzesła</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
         <a class="project-card" href="realizacje.html#dom-pod-zambrowem"><img src="assets/realizacje/dom-pod-zambrowem/01-m.webp" srcset="assets/realizacje/dom-pod-zambrowem/01-m.webp 720w, assets/realizacje/dom-pod-zambrowem/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Dom pod Zambrowem — Orzech, kamień i żółta sofa" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Dom pod Zambrowem</h3><p>Orzech, kamień i żółta sofa</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
         <a class="project-card" href="realizacje.html#wnetrze-z-lukami"><img src="assets/realizacje/wnetrze-z-lukami/01-m.webp" srcset="assets/realizacje/wnetrze-z-lukami/01-m.webp 720w, assets/realizacje/wnetrze-z-lukami/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Wnętrze z łukami — Zaokrąglone przejścia i szklane drzwi" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Wnętrze z łukami</h3><p>Zaokrąglone przejścia i szklane drzwi</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
         <a class="project-card" href="realizacje.html#mieszkanie-bialystok-granat"><img src="assets/realizacje/mieszkanie-bialystok-granat/01-m.webp" srcset="assets/realizacje/mieszkanie-bialystok-granat/01-m.webp 720w, assets/realizacje/mieszkanie-bialystok-granat/01.webp 1536w" sizes="(max-width: 760px) 300px, 30vw" alt="Mieszkanie w Białymstoku — Kobalt i ciemny kamień" width="720" height="960" loading="lazy" decoding="async" draggable="false"><div class="project-meta"><div><h3>Mieszkanie w Białymstoku</h3><p>Kobalt i ciemny kamień</p></div><span class="project-type" aria-hidden="true">↗</span></div></a>
