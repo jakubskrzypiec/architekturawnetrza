@@ -9,7 +9,7 @@ Wstępny one-page dla pracowni Moniki Kowalewskiej. Projekt w `index.html`, z os
 - Duży hero **bez nagłówka i opisów**, z ruchomym światłem/cieniami oraz dwoma przyciskami „Zobacz realizacje” i „Skontaktuj się”.
 - „O mnie”: jeden duży ozdobny nagłówek (Montserrat / geometryczny styl AZURITE), tekst autorki i jej portret.
 - Pełnoszeroki fotograficzny przerywnik z cytatem i animacją światła.
-- Karuzela realizacji: 11 okładek aktualnych realizacji, płynna pętla, pauza po najechaniu, przeciąganie; kafle prowadzą do galerii na `realizacje.html`.
+- Karuzela realizacji: 12 okładek aktualnych realizacji, płynna pętla, pauza po najechaniu, przeciąganie; kafle prowadzą do galerii na `realizacje.html`.
 - Menu: tylko „Realizacje” (podstrona) i „Kontakt”. Logo pracowni odtworzone jako SVG.
 - Oferta przebudowana na materiałową fotografię i prostą numerowaną listę usług — bez kafelków.
 - Sekcja procesu: wizualny przerywnik + cztery kroki.
@@ -33,7 +33,7 @@ Wygenerowane grafiki dostarczono osobno w archiwum `architekturawnetrza_grafiki_
 ## Do uzupełnienia
 
 - Oryginalny plik logo zamiast podpisu A&W.
-- ~~Fotografie realizacji~~ — dodane (11 projektów, 175 zdjęć, `realizacje.html` + karuzela).
+- ~~Fotografie realizacji~~ — dodane (12 projektów, 188 zdjęć, `realizacje.html` + karuzela).
 - Potwierdzić dwa robocze tytuły oraz treści z pracownią.
 - Docelowa obsługa wysyłania formularza: obecnie jest `mailto:` otwierające program pocztowy.
 - Przed produkcją sprawdzić dane kontaktowe, treści i opinie oraz usunąć `noindex,nofollow`.
